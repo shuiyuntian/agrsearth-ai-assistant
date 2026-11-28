@@ -2,8 +2,9 @@
 # 文件作用：cesium-mcp 单镜像构建脚本
 # 作者：JasonLee <shuiyuntian@foxmail.com>
 # 创建日期：2026-07-24
-# 版本：1.0.1
+# 版本：1.0.2
 # 修改记录：
+#   - 1.0.2 (2026-11-28) 支持 REGISTRY 环境覆盖以生成候选专用镜像前缀，默认行为不变
 #   - 1.0.1 (2026-10-03) 随包迁移 extensions/system/business/ai-assistant-mcp：SERVICE_SOURCE/REPO_ROOT 深度/构建命令路径同步；版本护栏改读组件版本轴 container/cesium-mcp/VERSION
 #   - 1.0.0 (2026-07-24) 初始创建
 #
@@ -29,7 +30,7 @@ SERVICE_VERSION="2.1.4"
 SERVICE_SOURCE="extensions/system/business/ai-assistant-mcp"
 SERVICE_CATEGORY="platform"
 BASE_IMAGE="node:22-bookworm-slim"
-REGISTRY="localhost:32000"
+REGISTRY="${REGISTRY:-localhost:32000}"
 NAMESPACE="gis-platform/system/business/ai-assistant-mcp"
 IMAGE_TAG="${REGISTRY}/${NAMESPACE}/${SERVICE_NAME}:${SERVICE_VERSION}"
 

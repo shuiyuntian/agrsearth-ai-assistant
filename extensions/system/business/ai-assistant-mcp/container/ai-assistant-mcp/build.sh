@@ -2,8 +2,9 @@
 # 文件作用：build Shell 脚本
 # 作者：JasonLee <shuiyuntian@foxmail.com>
 # 创建日期：2026-07-23
-# 版本：1.1.0
+# 版本：1.1.1
 # 修改记录：
+#   - 1.1.1 (2026-11-28) 支持 REGISTRY 环境覆盖以生成候选专用镜像前缀，默认行为不变
 #   - 1.1.0 (2026-10-05) 组件更名收口 ai-assistant→ai-assistant-mcp：目录 container/ai-assistant-mcp/、
 #                       SERVICE_NAME/IMAGE_TAG 组件段改新名（镜像 .../ai-assistant-mcp/ai-assistant-mcp:<ver>）
 #   - 1.0.1 (2026-10-03) 包迁移 extensions/system/business/ai-assistant-mcp：SERVICE_SOURCE/REPO_ROOT 深度/构建命令路径同步
@@ -31,7 +32,7 @@ SERVICE_VERSION="2.1.4"
 SERVICE_SOURCE="extensions/system/business/ai-assistant-mcp"
 SERVICE_CATEGORY="extension"
 BASE_IMAGE="node:22-bookworm-slim"
-REGISTRY="localhost:32000"
+REGISTRY="${REGISTRY:-localhost:32000}"
 NAMESPACE="gis-platform/system/business/ai-assistant-mcp"
 IMAGE_TAG="${REGISTRY}/${NAMESPACE}/${SERVICE_NAME}:${SERVICE_VERSION}"
 

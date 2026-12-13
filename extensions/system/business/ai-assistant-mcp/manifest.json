@@ -26,15 +26,18 @@
   "entries": {
     "esm": {
       "url": "",
-      "type": "module"
+      "type": "module",
+      "path": "frontend/dist/tool.es.js"
     },
     "umd": {
       "url": "",
-      "type": "script"
+      "type": "script",
+      "path": "frontend/dist/tool.umd.js"
     },
     "css": {
       "url": "",
-      "type": "css"
+      "type": "css",
+      "path": "frontend/dist/tool.css"
     }
   },
   "backendServices": [
@@ -137,6 +140,8 @@
   },
   "adminUi": {
     "entry": "admin-ui/dist/admin.es.js",
+    "fallback": "admin-ui/dist/admin.umd.js",
+    "css": ["admin-ui/dist/ai-assistant-mcp-admin.css"],
     "comment": "管理端远程页面产物（ADR-007）；url/cssUrl 由 publish-extension.sh 发布时回填"
   }
 }
